@@ -94,8 +94,8 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus { outline: none; }
 .star-top { top: 9%; right: 15%; }
 .star-bottom { bottom: 12%; right: 4%; color: #e3c1ff; }
 .art-dot { position: absolute; bottom: 16%; left: 8%; width: 7px; height: 7px; border-radius: 50%; background: #d6a9fa; }
-.home-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 11px; }
-.home-actions .outline { padding-inline: 6px; font-size: .95rem; }
+.home-actions { display: grid; grid-template-columns: 2fr 1.3fr 1fr; gap: 8px; margin-top: 11px; }
+.home-actions .outline { padding-inline: 6px; font-size: .95rem; white-space: nowrap; }
 .home-actions span { margin-right: 4px; color: var(--violet); }
 .section-title { margin: 22px 0 7px; }
 h2 { font-size: 1.45rem; letter-spacing: -.01em; }
