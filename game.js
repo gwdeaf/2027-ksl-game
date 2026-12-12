@@ -114,6 +114,7 @@ function show(screen, focus = true) {
   window.scrollTo(0, 0);
   if (screen === 'home') renderHome();
   if (screen === 'records') renderRecords();
+  if (screen === 'rank') renderRanking();
   if (focus) $(screen).querySelector('[tabindex="-1"]')?.focus({ preventScroll: true });
 }
 
@@ -187,7 +188,6 @@ function renderRecords() {
     player.bests[index] == null ? '기록 없음' : player.bests[index] + '점',
   )));
   renderHistory(player.attempts, 15);
-  renderRanking();
 }
 
 async function renderRanking() {
@@ -200,11 +200,11 @@ async function renderRanking() {
   }
   status.textContent = '불러오는 중...';
   try {
-    const rows = await ranking.top(Number($('rank-stage').value));
+    const rows = await ranking.top();
     list.replaceChildren(...rows.map((row, index) => recordRow(
       (index + 1) + '위 ' + row.nickname,
-      row.score + '점',
-      '정답 ' + row.solved + ' / ' + GOAL,
+      row.total + '점',
+      '완료한 단계 ' + row.cleared + ' / 5',
     )));
     status.textContent = rows.length ? '' : '아직 등록된 순위가 없어요.';
   } catch {
@@ -624,6 +624,7 @@ renderVoiceOption();
 $('help').addEventListener('click', () => $('help-dialog').showModal());
 $('learn-btn').addEventListener('click', () => show('learn'));
 $('records-btn').addEventListener('click', () => show('records'));
+$('rank-btn').addEventListener('click', () => show('rank'));
 $('profile-btn').addEventListener('click', () => openProfiles());
 $('cancel-profile').addEventListener('click', () => $('profile-dialog').close());
 $('nickname').addEventListener('input', event => event.target.setCustomValidity(''));
@@ -663,8 +664,6 @@ window.addEventListener('storage', event => {
   if (currentScreen === 'game' && getPlayer(readStore(), run.player).challenge?.attemptId !== run.id) returnToHome();
 });
 
-$('rank-stage').replaceChildren(...STAGES.map((_, index) => new Option(stageLabel(index), index)));
-$('rank-stage').addEventListener('change', renderRanking);
 ranking.flush();
 
 show('home', false);
