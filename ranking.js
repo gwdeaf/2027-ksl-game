@@ -2,11 +2,12 @@
 
 // ===== 여기만 채워 주세요 =====
 // Supabase 대시보드 > Project Settings > API 에서 복사
-const SUPABASE_URL = 'https://YOUR-PROJECT.supabase.co';
-const SUPABASE_ANON_KEY = 'YOUR-ANON-KEY';
+const SUPABASE_URL = 'https://uamlualqqcqmpdkprjfs.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVhbWx1YWxxcWNxbXBka3ByamZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUwNjE0OTMsImV4cCI6MjExMDYzNzQ5M30._f4p4pfcKaYbmjKRXOPpkMo7Ydcc26oVVI6lRFYsLkY';
 // ==============================
 
 const RANK_TABLE = 'pang_scores';
+const RANK_VIEW = 'pang_ranking';
 const PENDING_KEY = 'sign_pang_pending_scores_v1';
 const OWNER_KEY = 'sign_pang_owner_key_v1';
 let memoryOwner = '';
@@ -65,11 +66,9 @@ const ranking = (() => {
     flush();
   }
 
-  function top(stage, limit = 10) {
-    const query = 'stage=eq.' + stage +
-      '&select=nickname,score,solved,created_at' +
-      '&order=score.desc,created_at.asc&limit=' + limit;
-    return request(RANK_TABLE + '?' + query);
+  // 닉네임별 단계 최고 점수 합계 순위 (pang_ranking 보기 사용)
+  function top(limit = 20) {
+    return request(RANK_VIEW + '?select=nickname,total,cleared&order=total.desc&limit=' + limit);
   }
 
   // 이 기기만 아는 임의의 키 (닉네임을 처음 만든 기기인지 구분용)
