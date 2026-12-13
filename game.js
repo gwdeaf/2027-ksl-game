@@ -388,6 +388,7 @@ function begin(stage) {
   $('game-stage').textContent = stageLabel(stage);
   $('field').style.borderColor = STAGES[stage].color;
   $('feedback').textContent = '정답 풍선을 터치하세요!';
+  $('game-time').textContent = '⏱ 0.0초';
   updateTarget();
   updateHud();
   show('game');
@@ -579,6 +580,7 @@ async function showFinalRank(records) {
   const bests = getPlayer(records, run.player).bests;
   const total = Object.values(bests).reduce((sum, value) => sum + value, 0);
   $('rank-pop-score').textContent = total + '점';
+  $('rank-pop-time').textContent = '';
   $('rank-pop-rank').textContent = '순위를 확인하는 중...';
   $('rank-pop').hidden = false;
   if (!ranking.configured) {
@@ -589,6 +591,7 @@ async function showFinalRank(records) {
     await ranking.flush();
     const rows = await ranking.top(200);
     const me = rows.find(row => row.nickname === run.player);
+    if (me && me.time_ms != null) $('rank-pop-time').textContent = '총 소요 시간 ' + formatTime(me.time_ms);
     // 점수가 같으면 더 빨리 끝낸 사람이 앞섭니다
     const rank = me
       ? rows.filter(row => row.total > me.total || (row.total === me.total && (row.time_ms ?? Infinity) < (me.time_ms ?? Infinity))).length + 1
@@ -603,6 +606,7 @@ function renderOverlay() {
   $('field-overlay').hidden = !run.paused && run.phase !== 'countdown';
   $('overlay-title').textContent = run.paused ? '일시정지' : String(Math.max(1, Math.ceil(run.countdown)));
   $('resume').hidden = !run.paused;
+  $('overlay-tip').hidden = run.paused || run.phase !== 'countdown';
   $('pause').textContent = run.paused ? '계속하기' : '일시정지';
   layer.inert = run.paused || run.phase === 'countdown';
 }
@@ -621,6 +625,7 @@ function frame(now) {
       renderOverlay();
     } else {
       run.playMs += elapsed * 1000;
+      $('game-time').textContent = '⏱ ' + (run.playMs / 1000).toFixed(1) + '초';
       moveBalloons(elapsed);
     }
   }
