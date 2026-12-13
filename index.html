@@ -18,10 +18,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="game.css?v=12">
-  <script src="voice.js?v=10" defer></script>
-  <script src="ranking.js?v=4" defer></script>
-  <script src="game.js?v=13" defer></script>
+  <link rel="stylesheet" href="game.css?v=13">
+  <script src="voice.js?v=11" defer></script>
+  <script src="ranking.js?v=6" defer></script>
+  <script src="game.js?v=16" defer></script>
 </head>
 <body>
 <main class="app">
@@ -132,6 +132,7 @@
     <p class="storage-note">단계별 최고 점수를 모두 더한 점수로 순위를 매겨요.</p>
     <p class="storage-note" id="rank-status"></p>
     <ol class="record-list" id="rank-list"></ol>
+    <p class="storage-note" id="rank-stats"></p>
   </section>
 
   <section id="learn" class="screen" hidden aria-label="수어 숫자 학습">
@@ -182,5 +183,13 @@
     <button class="primary" id="leave-confirm" value="confirm"></button>
   </form>
 </dialog>
+<div id="rank-pop" class="rank-pop" hidden>
+  <div class="rank-pop-card">
+    <p class="rank-pop-label">최종 점수</p>
+    <strong id="rank-pop-score" class="rank-pop-score"></strong>
+    <p id="rank-pop-rank" class="rank-pop-rank"></p>
+    <button class="primary" id="rank-pop-close" type="button">확인</button>
+  </div>
+</div>
 </body>
 </html>
