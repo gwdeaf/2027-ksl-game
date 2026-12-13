@@ -15,6 +15,26 @@ const NUMBERS = Array.from({ length: 11 }, (_, number) => number);
 const EDGES = ['bottom', 'left', 'top', 'right'];
 const MAX_BALLOONS = 3;
 const GOAL = 10;
+
+// 격려 문구 (무작위로 골라 보여 줍니다)
+const PRAISE = ['잘했어요!', '대단해요!', '척척박사!', '최고예요!', '멋져요!', '정말 잘 찾았어요!'];
+const RETRY = ['괜찮아요, 다시 찾아봐요!', '거의 다 왔어요!', '천천히 찾아봐요!', '한 번 더 해볼까요?'];
+
+function pick(list) {
+  return list[Math.floor(Math.random() * list.length)];
+}
+
+// 연속 정답 배수: 3연속 ×1.2, 5연속 이상 ×1.5
+function comboMultiplier(combo) {
+  return combo >= 5 ? 1.5 : combo >= 3 ? 1.2 : 1;
+}
+
+// 기록 화면에 보여 줄 시간 (예: 3분 20초)
+function formatTime(ms) {
+  if (ms == null) return '시간 기록 없음';
+  const seconds = Math.round(ms / 1000);
+  return Math.floor(seconds / 60) + '분 ' + (seconds % 60) + '초';
+}
 const MAX_LIVES = 3;
 const STORE = 'sign_pang_touch_v1';
 const HISTORY_LIMIT = 100;
@@ -104,6 +124,7 @@ function checkpoint(status, records = readStore()) {
     ranking.enqueue({
       attempt_id: run.id, nickname: run.player, stage: run.stage,
       score: run.score, solved: run.solved, cleared: status === 'cleared',
+      duration_ms: Math.round(run.playMs),
     });
   }
 }
@@ -195,20 +216,23 @@ async function renderRanking() {
   const status = $('rank-status');
   if (!ranking.configured) {
     list.replaceChildren();
+    $('rank-stats').textContent = '';
     status.textContent = '온라인 순위가 아직 연결되지 않았어요.';
     return;
   }
   status.textContent = '불러오는 중...';
   try {
-    const rows = await ranking.top();
+    const [rows, info] = await Promise.all([ranking.top(), ranking.stats()]);
+    $('rank-stats').textContent = '참가 인원 ' + info.players + '명 · 플레이한 게임 ' + info.games + '번';
     list.replaceChildren(...rows.map((row, index) => recordRow(
       (index + 1) + '위 ' + row.nickname,
       row.total + '점',
-      '완료한 단계 ' + row.cleared + ' / 5',
+      '완료한 단계 ' + row.cleared + ' / 5 · ' + formatTime(row.time_ms),
     )));
     status.textContent = rows.length ? '' : '아직 등록된 순위가 없어요.';
   } catch {
     list.replaceChildren();
+    $('rank-stats').textContent = '';
     status.textContent = '순위를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.';
   }
 }
@@ -355,6 +379,7 @@ function begin(stage) {
     player: records.selected, stage, questions: makeQuestions(STAGES[stage]),
     items: [], nextNumbers: [], nextEdges: [], balloonCount: 0, delay: 0,
     score: 0, solved: 0, lives: challenge.lives, phase: 'countdown', paused: false, countdown: 2,
+    combo: 0, bestCombo: 0, playMs: 0,
   };
   challenge.attemptId = run.id;
   player.challenge = challenge;
@@ -456,10 +481,10 @@ function moveBalloons(elapsed) {
   }
 }
 
-function burst(item, correct) {
+function burst(item, correct, label) {
   const effect = document.createElement('span');
   effect.className = correct ? 'pop-effect' : 'pop-effect bad';
-  effect.textContent = correct ? '✦ +10' : '−1 ♥';
+  effect.textContent = label;
   const buttonRect = item.button.getBoundingClientRect();
   const fieldRect = layer.getBoundingClientRect();
   effect.style.left = (buttonRect.left - fieldRect.left + buttonRect.width / 2) + 'px';
@@ -476,14 +501,28 @@ function pop(item) {
     return;
   }
   const correct = item.number === run.questions[run.solved].answer;
-  burst(item, correct);
+  let points = 0;
+  let label = '−1 ♥';
+  if (correct) {
+    // 빨리 맞힐수록 최대 +10점, 연속 정답이면 배수 적용
+    const speed = Math.round(10 * Math.max(0, 1 - item.age / STAGES[run.stage].seconds));
+    run.combo++;
+    run.bestCombo = Math.max(run.bestCombo, run.combo);
+    points = Math.round((10 + speed) * comboMultiplier(run.combo));
+    label = '✦ +' + points;
+  } else {
+    run.combo = 0;
+  }
+  burst(item, correct, label);
   promptVoice.play(String(item.number));
   item.button.remove();
   run.items = run.items.filter(candidate => candidate !== item);
   if (correct) {
-    run.score += 10;
+    run.score += points;
     run.solved++;
-    $('feedback').textContent = '정답! 10점을 받았어요.';
+    const multiplier = comboMultiplier(run.combo);
+    $('feedback').textContent = pick(PRAISE) + ' +' + points + '점' +
+      (multiplier > 1 ? ' · ' + run.combo + '연속 ×' + multiplier : '');
     if (run.solved === GOAL) {
       run.score += run.lives * 10;
       finish(true, records);
@@ -500,7 +539,7 @@ function pop(item) {
     updateTarget();
   } else {
     run.lives--;
-    $('feedback').textContent = '오답! 기회가 하나 줄었어요.';
+    $('feedback').textContent = pick(RETRY) + ' 기회가 하나 줄었어요.';
     if (!run.lives) {
       finish(false, records);
       return;
@@ -531,6 +570,32 @@ function finish(passed, records) {
   $('next').hidden = !passed || finalStage;
   $('retry').hidden = passed && !finalStage;
   show('result');
+  if (passed && finalStage) showFinalRank(records);
+}
+
+// 5단계까지 클리어하면 총점과 순위를 가운데 팝업으로 보여 줍니다.
+async function showFinalRank(records) {
+  const bests = getPlayer(records, run.player).bests;
+  const total = Object.values(bests).reduce((sum, value) => sum + value, 0);
+  $('rank-pop-score').textContent = total + '점';
+  $('rank-pop-rank').textContent = '순위를 확인하는 중...';
+  $('rank-pop').hidden = false;
+  if (!ranking.configured) {
+    $('rank-pop-rank').textContent = '온라인 순위가 연결되지 않았어요';
+    return;
+  }
+  try {
+    await ranking.flush();
+    const rows = await ranking.top(200);
+    const me = rows.find(row => row.nickname === run.player);
+    // 점수가 같으면 더 빨리 끝낸 사람이 앞섭니다
+    const rank = me
+      ? rows.filter(row => row.total > me.total || (row.total === me.total && (row.time_ms ?? Infinity) < (me.time_ms ?? Infinity))).length + 1
+      : rows.filter(row => row.total > total).length + 1;
+    $('rank-pop-rank').textContent = rank + '등 입니다!';
+  } catch {
+    $('rank-pop-rank').textContent = '순위를 불러오지 못했어요';
+  }
 }
 
 function renderOverlay() {
@@ -554,6 +619,7 @@ function frame(now) {
       }
       renderOverlay();
     } else {
+      run.playMs += elapsed * 1000;
       moveBalloons(elapsed);
     }
   }
@@ -625,6 +691,7 @@ $('help').addEventListener('click', () => $('help-dialog').showModal());
 $('learn-btn').addEventListener('click', () => show('learn'));
 $('records-btn').addEventListener('click', () => show('records'));
 $('rank-btn').addEventListener('click', () => show('rank'));
+$('rank-pop-close').addEventListener('click', () => { $('rank-pop').hidden = true; });
 $('profile-btn').addEventListener('click', () => openProfiles());
 $('cancel-profile').addEventListener('click', () => $('profile-dialog').close());
 $('nickname').addEventListener('input', event => event.target.setCustomValidity(''));
