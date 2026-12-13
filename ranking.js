@@ -8,6 +8,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 
 const RANK_TABLE = 'pang_scores';
 const RANK_VIEW = 'pang_ranking';
+const RANK_STATS = 'pang_stats';
 const PENDING_KEY = 'sign_pang_pending_scores_v1';
 const OWNER_KEY = 'sign_pang_owner_key_v1';
 let memoryOwner = '';
@@ -68,7 +69,7 @@ const ranking = (() => {
 
   // 닉네임별 단계 최고 점수 합계 순위 (pang_ranking 보기 사용)
   function top(limit = 20) {
-    return request(RANK_VIEW + '?select=nickname,total,cleared&order=total.desc&limit=' + limit);
+    return request(RANK_VIEW + '?select=nickname,total,time_ms,cleared&order=total.desc,time_ms.asc.nullslast&limit=' + limit);
   }
 
   // 이 기기만 아는 임의의 키 (닉네임을 처음 만든 기기인지 구분용)
@@ -100,5 +101,11 @@ const ranking = (() => {
     }
   }
 
-  return { configured, enqueue, flush, top, claim };
+  // 참가 인원 수와 플레이한 게임 수 (pang_stats 보기 사용)
+  async function stats() {
+    const rows = await request(RANK_STATS + '?select=players,games');
+    return rows[0] ?? { players: 0, games: 0 };
+  }
+
+  return { configured, enqueue, flush, top, stats, claim };
 })();
