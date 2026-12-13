@@ -190,8 +190,8 @@ progress::-moz-progress-bar { background: #8258dc; border-radius: 10px; }
 .balloon img { width: 73%; height: 72%; object-fit: contain; pointer-events: none; }
 .balloon:focus-visible { outline: 3px solid #412281; }
 .pop-effect {
-  position: absolute; translate: -50% -50%; color: #365433; font-size: clamp(1rem, 4vw, 1.3rem);
-  font-weight: 1000; text-shadow: 0 0 4px #fff, 0 0 6px #fff;
+  position: absolute; translate: -50% -50%; color: #365433; font-size: clamp(1.7rem, 7vw, 2.5rem);
+  font-weight: 1000; text-shadow: 0 0 4px #fff, 0 0 6px #fff, 0 2px 0 #fff, 0 3px 0 #fff;
   white-space: nowrap; animation: pop .56s ease-out forwards;
 }
 .pop-effect.bad { color: #af2054; }
@@ -201,7 +201,12 @@ progress::-moz-progress-bar { background: #8258dc; border-radius: 10px; }
 .field-overlay strong { display: block; font-size: 1.75rem; }
 .field-overlay button { margin-top: 8px; }
 .game-bottom { min-height: 47px; }
-.game-bottom p { font-size: .88rem; color: var(--muted); font-weight: 750; }
+.game-bottom p {
+  flex: 1; min-width: 0; padding: 9px 13px;
+  font-family: var(--play-font); font-size: 1.22rem; line-height: 1.3; color: var(--purple);
+  background: var(--white); border: 2px solid #c9ade8; border-radius: 14px;
+  box-shadow: 0 3px 0 #d9c3f1;
+}
 .game-bottom .quiet { white-space: nowrap; padding-inline: 7px; }
 
 .result-card {
