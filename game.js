@@ -509,7 +509,7 @@ function pop(item) {
     run.combo++;
     run.bestCombo = Math.max(run.bestCombo, run.combo);
     points = Math.round((10 + speed) * comboMultiplier(run.combo));
-    label = '✦ +' + points;
+    label = pick(PRAISE) + '\n+' + points;
   } else {
     run.combo = 0;
   }
@@ -521,8 +521,9 @@ function pop(item) {
     run.score += points;
     run.solved++;
     const multiplier = comboMultiplier(run.combo);
-    $('feedback').textContent = pick(PRAISE) + ' +' + points + '점' +
-      (multiplier > 1 ? ' · ' + run.combo + '연속 ×' + multiplier : '');
+    $('feedback').textContent = multiplier > 1
+      ? run.combo + '연속 정답! ×' + multiplier + ' 보너스'
+      : '맞았어요! ' + run.solved + ' / ' + GOAL;
     if (run.solved === GOAL) {
       run.score += run.lives * 10;
       finish(true, records);
