@@ -18,10 +18,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="game.css?v=17">
+  <link rel="stylesheet" href="game.css?v=18">
   <script src="voice.js?v=11" defer></script>
   <script src="ranking.js?v=6" defer></script>
-  <script src="game.js?v=17" defer></script>
+  <script src="game.js?v=18" defer></script>
 </head>
 <body>
 <main class="app">
@@ -67,6 +67,7 @@
       <div><span>남은 하트</span><strong class="hearts" id="hearts" aria-label="3개">♥♥♥</strong></div>
       <div><span>정답</span><strong id="answered">0 / 10</strong></div>
     </div>
+    <p class="game-time" id="game-time" aria-live="off">⏱ 0.0초</p>
     <div class="mission">
       <div class="mission-copy" aria-live="polite" aria-atomic="true">
         <span id="mission-label">터뜨릴 숫자</span>
@@ -82,6 +83,7 @@
       <div class="field-overlay" id="field-overlay" hidden>
         <div>
           <strong id="overlay-title"></strong>
+          <p class="overlay-tip" id="overlay-tip">빨리 맞힐수록 점수가 올라가요! ⏱</p>
           <button class="primary" id="resume" type="button" hidden>계속하기</button>
         </div>
       </div>
@@ -188,6 +190,7 @@
     <p class="rank-pop-label">최종 점수</p>
     <strong id="rank-pop-score" class="rank-pop-score"></strong>
     <p id="rank-pop-rank" class="rank-pop-rank"></p>
+    <p id="rank-pop-time" class="rank-pop-time"></p>
     <button class="primary" id="rank-pop-close" type="button">확인</button>
   </div>
 </div>
