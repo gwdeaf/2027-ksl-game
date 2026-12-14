@@ -202,6 +202,11 @@ progress::-moz-progress-bar { background: #8258dc; border-radius: 10px; }
 .field-overlay strong { display: block; font-size: 1.75rem; }
 .field-overlay button { margin-top: 8px; }
 .overlay-tip { margin-top: 8px; font-family: var(--play-font); font-size: 1.1rem; color: var(--purple); }
+.target-flash { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; pointer-events: none; opacity: 0; }
+.target-flash.show { animation: target-flash 1.6s ease-out forwards; }
+.target-flash span { font-family: var(--play-font); font-size: clamp(1.3rem, 5.5vw, 1.8rem); color: #fff; text-shadow: 0 2px 0 #3b2270, 0 0 8px #3b2270; }
+.target-flash strong { font-family: var(--play-font); font-size: clamp(4.5rem, 26vw, 8rem); line-height: 1.1; color: #fff; text-shadow: 0 6px 0 #3b2270, 0 0 16px #5a33a0; white-space: nowrap; }
+@keyframes target-flash { 0% { opacity: 0; scale: .85; } 12% { opacity: 1; scale: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
 .game-time { margin: 6px 0 0; text-align: center; font-family: var(--play-font); font-size: 1.2rem; color: var(--purple); font-variant-numeric: tabular-nums; }
 .game-bottom { min-height: 47px; }
 .game-bottom p {
