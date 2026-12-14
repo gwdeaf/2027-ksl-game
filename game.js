@@ -440,7 +440,10 @@ function showTargetFlash() {
   const question = run.questions[run.solved];
   if (!question) return;
   flash.querySelector('span').textContent = question.label;
-  flash.querySelector('strong').textContent = question.prompt;
+  const strong = flash.querySelector('strong');
+  strong.textContent = question.prompt;
+  // 계산식처럼 긴 문제는 글씨를 작게 해서 화면 안에 모두 보이게 합니다
+  strong.classList.toggle('long', question.prompt.length > 4);
   flash.classList.remove('show');
   void flash.offsetWidth;
   flash.classList.add('show');
