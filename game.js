@@ -423,12 +423,11 @@ function begin(stage) {
 }
 
 function updateTarget() {
-  hideHint();
   const question = run.questions[run.solved];
   const target = $('target');
   $('mission-label').textContent = question.label;
   target.textContent = question.prompt;
-  $('hint-btn').disabled = run.hintUsed === question;
+  $('hint-btn').disabled = false;
   // 숫자가 실제로 바뀔 때만 크게 띄웁니다 (같은 숫자가 이어지면 다시 띄우지 않음)
   const changed = run.shownPrompt !== question.prompt;
   run.shownPrompt = question.prompt;
@@ -447,29 +446,33 @@ function showTargetFlash() {
   flash.classList.add('show');
 }
 
-let hintTimer = 0;
+let hintOpen = false;
 
-function hideHint() {
-  clearTimeout(hintTimer);
-  $('hint-img').hidden = true;
-}
-
-// 힌트: 목표 숫자의 수어 그림을 2.5초 보여 줍니다 (문제당 1번, 2점 차감)
+// 힌트: 숫자 연습 화면과 같은 큰 그림 창을 엽니다 (첫 번째는 무료, 이후 2점 차감, 창이 뜨는 동안 일시정지)
 function showHint() {
   if (!run || run.phase !== 'playing' || run.paused) return;
   const question = run.questions[run.solved];
-  if (!question || run.hintUsed === question) return;
+  if (!question) return;
   if (!Number.isInteger(question.answer) || question.answer < 0 || question.answer > 10) return;
-  run.hintUsed = question;
-  run.score = Math.max(0, run.score - 2);
-  updateHud();
-  $('hint-btn').disabled = true;
-  const img = $('hint-img');
-  img.src = 'signs/' + question.answer + '.png';
-  img.hidden = false;
-  clearTimeout(hintTimer);
-  hintTimer = setTimeout(() => { img.hidden = true; }, 2500);
+  // 첫 번째 힌트는 무료, 두 번째부터는 2점 차감
+  if (run.hintsUsed > 0) {
+    run.score = Math.max(0, run.score - 2);
+    updateHud();
+  }
+  run.hintsUsed = (run.hintsUsed || 0) + 1;
+  hintOpen = true;
+  pause(true);
+  $('sign-title').textContent = '숫자 ' + question.answer;
+  $('large-sign').src = 'signs/' + question.answer + '.png';
+  $('large-sign').alt = '숫자 ' + question.answer + '의 한국수어 이미지';
+  $('sign-dialog').showModal();
 }
+
+$('sign-dialog').addEventListener('close', () => {
+  if (!hintOpen) return;
+  hintOpen = false;
+  if (run && run.phase === 'playing' && run.paused) pause(false, true);
+});
 
 // 오답이면 화면이 잠깐 흔들리고 붉게 깜빡입니다
 function hitField() {
@@ -655,7 +658,6 @@ function pop(item) {
 function finish(passed, records) {
   run.phase = 'finished';
   resetTargetFlash();
-  hideHint();
   cancelAnimationFrame(frameId);
   updateHud();
   clearBalloons();
