@@ -206,6 +206,7 @@ progress::-moz-progress-bar { background: #8258dc; border-radius: 10px; }
 .target-flash.show { animation: target-flash 1.6s ease-out forwards; }
 .target-flash span { font-family: var(--play-font); font-size: clamp(1.3rem, 5.5vw, 1.8rem); color: #fff; text-shadow: 0 2px 0 #3b2270, 0 0 8px #3b2270; }
 .target-flash strong { font-family: var(--play-font); font-size: clamp(4.5rem, 26vw, 8rem); line-height: 1.1; color: #fff; text-shadow: 0 6px 0 #3b2270, 0 0 16px #5a33a0; white-space: nowrap; }
+.target-flash strong.long { font-size: clamp(2.2rem, 11vw, 4rem); max-width: 92%; }
 @keyframes target-flash { 0% { opacity: 0; scale: .85; } 12% { opacity: 1; scale: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
 .hint-btn { grid-column: 3; grid-row: 1; display: grid; place-items: center; align-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid #e3c8f4; border-radius: 14px; background: #fff; box-shadow: 0 3px 0 #d9c3f1; font-size: 1.1rem; line-height: 1; color: var(--purple); }
 .hint-btn span { font-family: var(--play-font); font-size: .75rem; margin-top: 2px; }
