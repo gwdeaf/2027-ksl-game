@@ -41,7 +41,9 @@ const ranking = (() => {
       headers: { ...headers, ...options.headers },
     });
     if (!response.ok) throw new Error('HTTP ' + response.status);
-    return response.status === 204 ? null : response.json();
+    // 저장(POST)은 응답 본문이 비어 있을 수 있어서, 내용이 있을 때만 읽습니다
+    const text = await response.text();
+    return text ? JSON.parse(text) : null;
   }
 
   // 올리지 못한 기록을 모아 두었다가 다시 보냅니다 (중복은 attempt_id로 막음)
@@ -49,16 +51,20 @@ const ranking = (() => {
     if (!configured) return;
     const pending = loadPending();
     if (!pending.length) return;
-    try {
-      await request(RANK_TABLE + '?on_conflict=attempt_id', {
-        method: 'POST',
-        headers: { Prefer: 'resolution=ignore-duplicates,return=minimal' },
-        body: JSON.stringify(pending),
-      });
-      savePending([]);
-    } catch {
-      // 인터넷이 없으면 다음 번에 다시 시도합니다.
+    // 기록을 한 건씩 보내서, 한 건이 막혀도 나머지는 저장되게 합니다
+    const failed = [];
+    for (const row of pending) {
+      try {
+        await request(RANK_TABLE + '?on_conflict=attempt_id', {
+          method: 'POST',
+          headers: { Prefer: 'resolution=ignore-duplicates,return=minimal' },
+          body: JSON.stringify([row]),
+        });
+      } catch {
+        failed.push(row); // 실패한 기록은 다음 번에 다시 보냅니다
+      }
     }
+    savePending(failed);
   }
 
   function enqueue(row) {
@@ -109,3 +115,6 @@ const ranking = (() => {
 
   return { configured, enqueue, flush, top, stats, claim };
 })();
+
+// 페이지를 열 때 저장하지 못했던 기록을 다시 보냅니다
+ranking.flush();
