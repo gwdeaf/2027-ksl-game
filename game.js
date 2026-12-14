@@ -423,10 +423,12 @@ function begin(stage) {
 }
 
 function updateTarget() {
+  hideHint();
   const question = run.questions[run.solved];
   const target = $('target');
   $('mission-label').textContent = question.label;
   target.textContent = question.prompt;
+  $('hint-btn').disabled = run.hintUsed === question;
   // 숫자가 실제로 바뀔 때만 크게 띄웁니다 (같은 숫자가 이어지면 다시 띄우지 않음)
   const changed = run.shownPrompt !== question.prompt;
   run.shownPrompt = question.prompt;
@@ -443,6 +445,57 @@ function showTargetFlash() {
   flash.classList.remove('show');
   void flash.offsetWidth;
   flash.classList.add('show');
+}
+
+let hintTimer = 0;
+
+function hideHint() {
+  clearTimeout(hintTimer);
+  $('hint-img').hidden = true;
+}
+
+// 힌트: 목표 숫자의 수어 그림을 2.5초 보여 줍니다 (문제당 1번, 2점 차감)
+function showHint() {
+  if (!run || run.phase !== 'playing' || run.paused) return;
+  const question = run.questions[run.solved];
+  if (!question || run.hintUsed === question) return;
+  if (!Number.isInteger(question.answer) || question.answer < 0 || question.answer > 10) return;
+  run.hintUsed = question;
+  run.score = Math.max(0, run.score - 2);
+  updateHud();
+  $('hint-btn').disabled = true;
+  const img = $('hint-img');
+  img.src = 'signs/' + question.answer + '.png';
+  img.hidden = false;
+  clearTimeout(hintTimer);
+  hintTimer = setTimeout(() => { img.hidden = true; }, 2500);
+}
+
+// 오답이면 화면이 잠깐 흔들리고 붉게 깜빡입니다
+function hitField() {
+  const field = $('field');
+  field.classList.remove('hit');
+  void field.offsetWidth;
+  field.classList.add('hit');
+  setTimeout(() => field.classList.remove('hit'), 500);
+}
+
+// 단계를 깨면 색종이를 떨어뜨립니다
+function celebrate() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const colors = ['#ffdc67', '#ff7eb6', '#8fd3ff', '#9ff0c2', '#c3a6ff', '#ffb36b'];
+  for (let i = 0; i < 70; i++) {
+    const piece = document.createElement('span');
+    piece.className = 'confetti';
+    piece.style.left = (Math.random() * 100) + 'vw';
+    piece.style.background = colors[i % colors.length];
+    piece.style.setProperty('--dx', (Math.random() * 160 - 80) + 'px');
+    piece.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+    piece.style.animationDuration = (1.8 + Math.random() * 1.4) + 's';
+    piece.style.animationDelay = (Math.random() * 0.4) + 's';
+    document.body.append(piece);
+    setTimeout(() => piece.remove(), 3800);
+  }
 }
 
 function resetTargetFlash() {
@@ -561,6 +614,7 @@ function pop(item) {
     label = pick(PRAISE) + '\n+' + points;
   } else {
     run.combo = 0;
+    hitField();
   }
   burst(item, correct, label);
   item.button.remove();
@@ -601,6 +655,7 @@ function pop(item) {
 function finish(passed, records) {
   run.phase = 'finished';
   resetTargetFlash();
+  hideHint();
   cancelAnimationFrame(frameId);
   updateHud();
   clearBalloons();
@@ -619,6 +674,7 @@ function finish(passed, records) {
   $('next').hidden = !passed || finalStage;
   $('retry').hidden = passed && !finalStage;
   show('result');
+  if (passed) celebrate();
   if (passed && finalStage) showFinalRank(records);
 }
 
@@ -726,6 +782,7 @@ $('retry').addEventListener('click', () => begin(0));
 $('game-home').addEventListener('click', () => askToLeave('home'));
 $('game-retry').addEventListener('click', () => askToLeave('retry'));
 $('pause').addEventListener('click', () => pause(!run.paused, true));
+$('hint-btn').addEventListener('click', showHint);
 $('resume').addEventListener('click', () => pause(false, true));
 $('help').addEventListener('click', () => $('help-dialog').showModal());
 $('learn-btn').addEventListener('click', () => show('learn'));
