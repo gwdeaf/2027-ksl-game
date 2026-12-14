@@ -402,6 +402,17 @@ function updateTarget() {
   const target = $('target');
   $('mission-label').textContent = question.label;
   target.textContent = question.prompt;
+  if (run.phase === 'playing') showTargetFlash();
+}
+
+// 터뜨릴 숫자가 바뀔 때 가운데에 크게 잠깐 보여 줍니다
+function showTargetFlash() {
+  const flash = $('target-flash');
+  flash.querySelector('span').textContent = $('mission-label').textContent;
+  flash.querySelector('strong').textContent = $('target').textContent;
+  flash.classList.remove('show');
+  void flash.offsetWidth;
+  flash.classList.add('show');
 }
 
 function updateHud() {
@@ -515,7 +526,6 @@ function pop(item) {
     run.combo = 0;
   }
   burst(item, correct, label);
-  promptVoice.play(String(item.number));
   item.button.remove();
   run.items = run.items.filter(candidate => candidate !== item);
   if (correct) {
@@ -553,7 +563,6 @@ function pop(item) {
 
 function finish(passed, records) {
   run.phase = 'finished';
-  promptVoice.stop();
   cancelAnimationFrame(frameId);
   updateHud();
   clearBalloons();
@@ -620,6 +629,7 @@ function frame(now) {
       run.countdown -= elapsed;
       if (run.countdown <= 0) {
         run.phase = 'playing';
+        showTargetFlash();
         moveBalloons(0);
       }
       renderOverlay();
@@ -635,7 +645,6 @@ function frame(now) {
 function pause(paused, focusPause = false) {
   if (!run || currentScreen !== 'game') return;
   run.paused = paused;
-  if (paused) promptVoice.stop();
   lastFrame = performance.now();
   renderOverlay();
   if (focusPause) (paused ? $('resume') : $('pause')).focus({ preventScroll: true });
@@ -654,7 +663,6 @@ function askToLeave(action) {
 }
 
 function returnToHome() {
-  promptVoice.stop();
   cancelAnimationFrame(frameId);
   clearBalloons();
   run = null;
@@ -681,18 +689,6 @@ $('game-home').addEventListener('click', () => askToLeave('home'));
 $('game-retry').addEventListener('click', () => askToLeave('retry'));
 $('pause').addEventListener('click', () => pause(!run.paused, true));
 $('resume').addEventListener('click', () => pause(false, true));
-$('voice-replay').hidden = !promptVoice.available;
-$('voice-option').hidden = !promptVoice.available;
-$('voice-replay').addEventListener('click', () => promptVoice.play($('target').textContent, true));
-function renderVoiceOption() {
-  $('voice-option').setAttribute('aria-pressed', String(promptVoice.enabled));
-  $('voice-option').textContent = promptVoice.enabled ? '자동 음성 켜짐' : '자동 음성 꺼짐';
-}
-$('voice-option').addEventListener('click', () => {
-  promptVoice.setEnabled(!promptVoice.enabled);
-  renderVoiceOption();
-});
-renderVoiceOption();
 $('help').addEventListener('click', () => $('help-dialog').showModal());
 $('learn-btn').addEventListener('click', () => show('learn'));
 $('records-btn').addEventListener('click', () => show('records'));
