@@ -305,4 +305,7 @@ dialog input { display: block; width: 100%; min-height: 45px; border: 1px solid 
 .rank-pop-time { margin: -6px 0 14px; font-family: var(--play-font); font-size: 1.2rem; color: var(--purple); }
 .rank-pop-rank { margin-bottom: 4px; font-family: var(--play-font); font-size: 1.6rem; color: #ac245f; }
 @keyframes rank-pop-in { 0% { transform: scale(.2); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+.rank-pop-list { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 5px; font-family: var(--play-font); font-size: 1.05rem; color: var(--purple); }
+.rank-pop-list li { display: flex; justify-content: space-between; gap: 8px; padding: 6px 12px; border-radius: 12px; background: #f6f0ff; }
+.rank-pop-card .wide { margin-bottom: 8px; }
 @media (prefers-reduced-motion: reduce) { .rank-pop-card { animation: none; } }
