@@ -224,17 +224,41 @@ async function renderRanking() {
   try {
     const [rows, info] = await Promise.all([ranking.top(), ranking.stats()]);
     $('rank-stats').textContent = '참가 인원 ' + info.players + '명 · 플레이한 게임 ' + info.games + '번';
-    list.replaceChildren(...rows.map((row, index) => recordRow(
-      (index + 1) + '위 ' + row.nickname,
-      row.total + '점',
-      '완료한 단계 ' + row.cleared + ' / 5 · ' + formatTime(row.time_ms),
-    )));
+    // 5단계를 모두 깬 기록 중 가장 빠른 사람에게 ⚡ 표시
+    const fastest = rows.reduce((best, row) => (
+      row.cleared === 5 && row.time_ms != null && (!best || row.time_ms < best.time_ms) ? row : best
+    ), null);
+    list.replaceChildren(...rows.map((row, index) => rankRow(row, index, row === fastest)));
     status.textContent = rows.length ? '' : '아직 등록된 순위가 없어요.';
   } catch {
     list.replaceChildren();
     $('rank-stats').textContent = '';
     status.textContent = '순위를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.';
   }
+}
+
+// 순위표 한 줄: 1~3등은 메달 색, 단계는 ● 점으로 표시
+function rankRow(row, index, isFastest) {
+  const medals = ['🥇', '🥈', '🥉'];
+  const item = document.createElement('li');
+  if (index < 3) item.className = 'medal-' + (index + 1);
+  const left = document.createElement('span');
+  const cleared = Math.min(5, Math.max(0, row.cleared || 0));
+  const dots = document.createElement('small');
+  const score = document.createElement('strong');
+  left.textContent = (index < 3 ? medals[index] + ' ' : '') + (index + 1) + '위 ' + row.nickname;
+  if (isFastest) {
+    const badge = document.createElement('em');
+    badge.className = 'fast-badge';
+    badge.textContent = '⚡ 가장 빠름';
+    left.append(badge);
+  }
+  dots.className = 'progress-dots';
+  dots.textContent = '●'.repeat(cleared) + '○'.repeat(5 - cleared) + ' · ' + formatTime(row.time_ms);
+  left.append(dots);
+  score.textContent = row.total + '점';
+  item.append(left, score);
+  return item;
 }
 
 function renderHistory(attempts, count) {
