@@ -707,6 +707,7 @@ async function showFinalRank(records) {
     const me = rows.find(row => row.nickname === run.player);
     if (me && me.time_ms != null) $('rank-pop-time').textContent = '총 소요 시간 ' + formatTime(me.time_ms);
     // 점수가 같으면 더 빨리 끝낸 사람이 앞섭니다
+    if (!me) $('rank-pop-time').textContent = '온라인 기록을 아직 저장하지 못했어요. 인터넷을 확인한 뒤 다시 열어 주세요.';
     const rank = me
       ? rows.filter(row => row.total > me.total || (row.total === me.total && (row.time_ms ?? Infinity) < (me.time_ms ?? Infinity))).length + 1
       : rows.filter(row => row.total > total).length + 1;
