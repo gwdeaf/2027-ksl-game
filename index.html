@@ -18,10 +18,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="game.css?v=18">
-  <script src="voice.js?v=11" defer></script>
+  <link rel="stylesheet" href="game.css?v=19">
   <script src="ranking.js?v=6" defer></script>
-  <script src="game.js?v=18" defer></script>
+  <script src="game.js?v=20" defer></script>
 </head>
 <body>
 <main class="app">
@@ -73,11 +72,11 @@
         <span id="mission-label">터뜨릴 숫자</span>
         <strong id="target"></strong>
       </div>
-      <button class="voice-replay" id="voice-replay" type="button" aria-label="문제 음성 다시 듣기" title="문제 음성 다시 듣기"><span aria-hidden="true">🔊</span></button>
       <progress id="game-progress" max="10" value="0" aria-label="현재 단계 진행 상황"></progress>
     </div>
     <div class="field" id="field">
       <div class="sky-stars" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span></div>
+      <div class="target-flash" id="target-flash" aria-hidden="true"><span></span><strong></strong></div>
       <div class="balloons" id="balloons"></div>
       <div class="effects" id="effects" aria-hidden="true"></div>
       <div class="field-overlay" id="field-overlay" hidden>
@@ -157,7 +156,6 @@
     <li>하트를 모두 쓰면 1단계부터 다시 시작해요.</li>
     <li>단계를 완료하면 남은 하트 한 개마다 10점을 더 받아요.</li>
   </ul>
-  <button class="outline wide voice-option" id="voice-option" type="button" aria-pressed="true">자동 음성 켜짐</button>
   <form method="dialog"><button class="primary wide">닫기</button></form>
 </dialog>
 <dialog id="sign-dialog">
