@@ -682,6 +682,15 @@ async function showFinalRank(records) {
   const bests = getPlayer(records, run.player).bests;
   const total = Object.values(bests).reduce((sum, value) => sum + value, 0);
   $('rank-pop-score').textContent = total + '점';
+  $('rank-pop-list').replaceChildren(...STAGES.map((_, index) => {
+    const item = document.createElement('li');
+    const name = document.createElement('span');
+    const value = document.createElement('strong');
+    name.textContent = stageLabel(index);
+    value.textContent = (bests[index] ?? 0) + '점';
+    item.append(name, value);
+    return item;
+  }));
   $('rank-pop-time').textContent = '';
   $('rank-pop-rank').textContent = '순위를 확인하는 중...';
   $('rank-pop').hidden = false;
@@ -788,6 +797,8 @@ $('learn-btn').addEventListener('click', () => show('learn'));
 $('records-btn').addEventListener('click', () => show('records'));
 $('rank-btn').addEventListener('click', () => show('rank'));
 $('rank-pop-close').addEventListener('click', () => { $('rank-pop').hidden = true; });
+$('rank-pop-ranking').addEventListener('click', () => { $('rank-pop').hidden = true; show('rank'); });
+$('rank-pop-records-btn').addEventListener('click', () => { $('rank-pop').hidden = true; show('records'); });
 $('profile-btn').addEventListener('click', () => openProfiles());
 $('cancel-profile').addEventListener('click', () => $('profile-dialog').close());
 $('nickname').addEventListener('input', event => event.target.setCustomValidity(''));
