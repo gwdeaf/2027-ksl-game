@@ -18,9 +18,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="game.css?v=26">
-  <script src="ranking.js?v=7" defer></script>
-  <script src="game.js?v=31" defer></script>
+  <link rel="stylesheet" href="game.css?v=27">
+  <script src="ranking.js?v=9" defer></script>
+  <script src="game.js?v=33" defer></script>
 </head>
 <body>
 <main class="app">
@@ -169,6 +169,20 @@
   <div class="hint-all" id="hint-all"></div>
   <form method="dialog"><button class="primary wide">닫기</button></form>
 </dialog>
+<dialog id="settings-dialog" aria-labelledby="settings-title">
+  <h2 id="settings-title">설정</h2>
+  <form id="pin-form" class="settings-pin">
+    <label for="pin-input">관리자 PIN</label>
+    <input id="pin-input" type="password" inputmode="numeric" autocomplete="off">
+    <p id="pin-error" class="storage-alert" hidden>PIN이 맞지 않아요.</p>
+    <button class="primary wide" type="submit">확인</button>
+  </form>
+  <div id="settings-panel" hidden>
+    <button class="outline wide" id="settings-reset" type="button">순위 기록 모두 초기화</button>
+    <p class="storage-note" id="settings-status"></p>
+  </div>
+  <form method="dialog"><button class="quiet wide">닫기</button></form>
+</dialog>
 <dialog id="profile-dialog" aria-labelledby="profile-title">
   <h2 id="profile-title">플레이어 변경</h2>
   <form id="profile-form">
@@ -201,5 +215,6 @@
     <button class="primary" id="rank-pop-close" type="button">확인</button>
   </div>
 </div>
+<button class="gear-btn" id="gear-btn" type="button" aria-label="설정" hidden>⚙️</button>
 </body>
 </html>
