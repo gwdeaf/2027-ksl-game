@@ -241,6 +241,11 @@ progress::-moz-progress-bar { background: #8258dc; border-radius: 10px; }
 #records h3 { font-size: 1.13rem; margin: 17px 0 8px; }
 .record-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
 .record-list li { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; border: 1px solid var(--line); background: var(--white); padding: 10px 12px; border-radius: 12px; }
+.record-list li.medal-1 { border: 2px solid #f2c94c; background: linear-gradient(#fffbe6, #fff); box-shadow: 0 3px 0 #e8b923; }
+.record-list li.medal-2 { border: 2px solid #b8c4d0; background: linear-gradient(#f5f8fb, #fff); box-shadow: 0 3px 0 #9aa8b6; }
+.record-list li.medal-3 { border: 2px solid #d9a57a; background: linear-gradient(#fff4ec, #fff); box-shadow: 0 3px 0 #c0875a; }
+.progress-dots { letter-spacing: .12em; color: var(--purple); }
+.fast-badge { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: #fff3cc; color: #7a4b00; font-style: normal; font-size: .78rem; font-weight: 700; vertical-align: middle; }
 .record-list small { display: block; color: var(--muted); margin-top: 3px; font-size: .82rem; }
 .record-list .empty { display: block; color: var(--muted); text-align: center; }
 .history-more { justify-self: center; margin-top: 6px; }
