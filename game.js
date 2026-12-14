@@ -448,7 +448,7 @@ function showTargetFlash() {
 
 let hintOpen = false;
 
-// 힌트: 0~10 수어 그림을 한 화면에 보여 주고, 목표 숫자를 강조합니다 (첫 번째는 무료, 이후 2점 차감, 창이 뜨는 동안 일시정지)
+// 힌트: 0~10 수어 그림을 한 화면에 보여 줍니다 (첫 번째는 무료, 이후 2점 차감, 창이 뜨는 동안 일시정지)
 function showHint() {
   if (!run || run.phase !== 'playing' || run.paused) return;
   const question = run.questions[run.solved];
@@ -462,9 +462,6 @@ function showHint() {
   run.hintsUsed = (run.hintsUsed || 0) + 1;
   hintOpen = true;
   pause(true);
-  document.querySelectorAll('#hint-all .learn-card').forEach(card => {
-    card.classList.toggle('hint-target', Number(card.dataset.number) === question.answer);
-  });
   $('hint-dialog').showModal();
 }
 
@@ -825,7 +822,6 @@ for (const number of NUMBERS) {
 for (const number of NUMBERS) {
   const card = document.createElement('div');
   card.className = 'learn-card';
-  card.dataset.number = number;
   const image = bank[number].cloneNode();
   image.alt = '';
   card.append(image, document.createTextNode(String(number)));
