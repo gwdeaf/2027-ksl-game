@@ -389,6 +389,7 @@ function begin(stage) {
   $('field').style.borderColor = STAGES[stage].color;
   $('feedback').textContent = '정답 풍선을 터치하세요!';
   $('game-time').textContent = '⏱ 0.0초';
+  resetTargetFlash();
   updateTarget();
   updateHud();
   show('game');
@@ -411,11 +412,20 @@ function updateTarget() {
 // 터뜨릴 숫자가 바뀔 때 가운데에 크게 잠깐 보여 줍니다
 function showTargetFlash() {
   const flash = $('target-flash');
-  flash.querySelector('span').textContent = $('mission-label').textContent;
-  flash.querySelector('strong').textContent = $('target').textContent;
+  const question = run.questions[run.solved];
+  if (!question) return;
+  flash.querySelector('span').textContent = question.label;
+  flash.querySelector('strong').textContent = question.prompt;
   flash.classList.remove('show');
   void flash.offsetWidth;
   flash.classList.add('show');
+}
+
+function resetTargetFlash() {
+  const flash = $('target-flash');
+  flash.classList.remove('show');
+  flash.querySelector('span').textContent = '';
+  flash.querySelector('strong').textContent = '';
 }
 
 function updateHud() {
@@ -566,6 +576,7 @@ function pop(item) {
 
 function finish(passed, records) {
   run.phase = 'finished';
+  resetTargetFlash();
   cancelAnimationFrame(frameId);
   updateHud();
   clearBalloons();
