@@ -3,13 +3,13 @@
   --paper: #fff9ed;
   --white: #fffefa;
   --ink: #251750;
-  --muted: #645981;
+  --muted: #4d4468;
   --purple: #4a2b95;
   --violet: #5934b3;
   --line: #dfd6ed;
   --yellow: #ffdc67;
   --play-font: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-  font-family: "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  font-family: var(--play-font);
 }
 
 * { box-sizing: border-box; }
@@ -38,7 +38,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus { outline: none; }
 .masthead, .page-top, .section-title, .game-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .masthead { min-height: 53px; margin-bottom: 9px; }
 .organization { display: flex; align-items: center; gap: 8px; font-family: var(--play-font); font-size: 1rem; white-space: nowrap; }
-.site-footer { margin-top: 20px; text-align: center; color: var(--muted); font-size: .87rem; font-weight: 750; }
+.site-footer { margin-top: 20px; text-align: center; color: var(--muted); font-size: .98rem; font-weight: 750; }
 .brand-mark {
   display: grid; place-items: center; flex: 0 0 31px; height: 31px;
   color: var(--yellow); background: var(--purple); border-radius: 10px; font-size: 1.2rem;
@@ -99,7 +99,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus { outline: none; }
 .home-actions span { margin-right: 4px; color: var(--violet); }
 .section-title { margin: 22px 0 7px; }
 h2 { font-size: 1.45rem; letter-spacing: -.01em; }
-.completion { font-weight: 800; color: var(--purple); font-size: .88rem; white-space: nowrap; }
+.completion { font-weight: 800; color: var(--purple); font-size: 1rem; white-space: nowrap; }
 progress {
   display: block; width: 100%; height: 6px;
   appearance: none; -webkit-appearance: none; border: 0; border-radius: 10px;
@@ -124,7 +124,7 @@ progress::-moz-progress-bar { background: #8258dc; border-radius: 10px; }
   font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
 }
 .stage strong { font-size: 1.14rem; word-break: keep-all; }
-.stage-status { color: var(--purple); font-weight: 800; font-size: .9rem; }
+.stage-status { color: var(--purple); font-weight: 800; font-size: 1rem; }
 
 .page-top { min-height: 48px; margin-bottom: 9px; }
 .page-top .quiet { background: #f2eafa; }
@@ -132,7 +132,7 @@ progress::-moz-progress-bar { background: #8258dc; border-radius: 10px; }
 .page-top h2 { text-align: right; }
 .game .page-top { display: grid; grid-template-columns: auto 1fr auto; margin-bottom: 7px; }
 .game .page-top h2 { text-align: center; font-size: 1.08rem; line-height: 1.2; word-break: keep-all; }
-.game .page-top .quiet { font-size: .87rem; padding-inline: 9px; white-space: nowrap; }
+.game .page-top .quiet { font-size: .95rem; padding-inline: 9px; white-space: nowrap; }
 .game-stats, .result-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .game-stats > div, .result-stats > div {
   text-align: center; background: var(--white); border: 1px solid var(--line);
@@ -142,17 +142,17 @@ progress::-moz-progress-bar { background: #8258dc; border-radius: 10px; }
 .game-stats > div:nth-child(2) { background: #ffe8f1; }
 .game-stats > div:nth-child(3) { background: #e9f7ee; }
 .game-stats span, .result-stats span, .record-summary span, .record-profile span {
-  display: block; color: var(--muted); font-size: .82rem; font-weight: 750;
+  display: block; color: var(--muted); font-size: .95rem; font-weight: 750;
 }
 .game-stats strong { font-size: 1.24rem; font-variant-numeric: tabular-nums; }
-.game-stats .hearts { color: #ac245f; font-family: system-ui, sans-serif; letter-spacing: .07em; white-space: nowrap; }
+.game-stats .hearts { color: #ac245f; font-family: var(--play-font); letter-spacing: .07em; white-space: nowrap; }
 .mission {
   display: grid; align-items: center; grid-template-columns: 44px minmax(0, 1fr) 44px;
   text-align: center; background: linear-gradient(120deg, #f4e6ff, #f8edff 54%, #ffe9f4);
   border: 1px solid #e5cdf6; border-radius: 17px; padding: 7px 8px 9px; margin: 7px 0;
 }
 .mission-copy { grid-column: 2; }
-.mission-copy span { display: block; color: #604483; font-size: .86rem; font-weight: 800; }
+.mission-copy span { display: block; color: #604483; font-size: 1rem; font-weight: 800; }
 .mission strong { display: block; margin: 2px 0 5px; font-size: clamp(1.64rem, 6.8vw, 2.65rem); line-height: 1.12; }
 .mission progress { grid-column: 1 / -1; height: 5px; }
 .voice-replay {
@@ -207,6 +207,17 @@ progress::-moz-progress-bar { background: #8258dc; border-radius: 10px; }
 .target-flash span { font-family: var(--play-font); font-size: clamp(1.3rem, 5.5vw, 1.8rem); color: #fff; text-shadow: 0 2px 0 #3b2270, 0 0 8px #3b2270; }
 .target-flash strong { font-family: var(--play-font); font-size: clamp(4.5rem, 26vw, 8rem); line-height: 1.1; color: #fff; text-shadow: 0 6px 0 #3b2270, 0 0 16px #5a33a0; white-space: nowrap; }
 @keyframes target-flash { 0% { opacity: 0; scale: .85; } 12% { opacity: 1; scale: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
+.hint-btn { grid-column: 3; grid-row: 1; display: grid; place-items: center; align-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid #e3c8f4; border-radius: 14px; background: #fff; box-shadow: 0 3px 0 #d9c3f1; font-size: 1.1rem; line-height: 1; color: var(--purple); }
+.hint-btn span { font-family: var(--play-font); font-size: .75rem; margin-top: 2px; }
+.hint-btn:disabled { opacity: .4; box-shadow: none; }
+.hint-img { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 3; width: clamp(120px, 42%, 170px); height: auto; padding: 10px; border-radius: 24px; background: #fffdf7f2; box-shadow: 0 6px 0 #d9c3f1; pointer-events: none; }
+.field.hit { animation: hit-shake .42s ease-in-out; }
+.field.hit::after { content: ""; position: absolute; inset: 0; z-index: 4; border-radius: inherit; box-shadow: inset 0 0 0 6px #ff4f7a, inset 0 0 40px #ff4f7a99; pointer-events: none; animation: hit-flash .5s ease-out forwards; }
+@keyframes hit-shake { 0%, 100% { translate: 0 0; } 20% { translate: -8px 0; } 40% { translate: 8px 0; } 60% { translate: -5px 0; } 80% { translate: 3px 0; } }
+@keyframes hit-flash { from { opacity: 1; } to { opacity: 0; } }
+.confetti { position: fixed; top: -20px; width: 10px; height: 14px; border-radius: 3px; z-index: 60; pointer-events: none; animation-name: confetti-fall; animation-timing-function: linear; animation-fill-mode: forwards; }
+@keyframes confetti-fall { to { transform: translate3d(var(--dx), 110vh, 0) rotate(var(--rot)); } }
+@media (prefers-reduced-motion: reduce) { .field.hit, .field.hit::after { animation: none; } }
 .game-time { margin: 6px 0 0; text-align: center; font-family: var(--play-font); font-size: 1.2rem; color: var(--purple); font-variant-numeric: tabular-nums; }
 .game-bottom { min-height: 47px; }
 .game-bottom p {
@@ -224,7 +235,7 @@ progress::-moz-progress-bar { background: #8258dc; border-radius: 10px; }
 }
 .result-symbol { display: grid; place-items: center; margin: 0 auto 14px; width: 74px; height: 74px; border-radius: 22px; background: #ffe696; color: #4b288c; font-size: 2.7rem; }
 .failure-art { display: block; width: clamp(160px, 50vw, 218px); max-width: 100%; height: auto; margin: 0 auto 10px; }
-.result-stage { color: var(--purple); font-size: .94rem; font-weight: 850; }
+.result-stage { color: var(--purple); font-size: 1.05rem; font-weight: 850; }
 .result-card h2 { font-size: clamp(1.9rem, 8vw, 2.65rem); margin: 5px 0; }
 .result-detail { color: var(--muted); line-height: 1.45; }
 .result-stats { grid-template-columns: repeat(2, 1fr); margin: 16px 0; }
@@ -236,8 +247,8 @@ progress::-moz-progress-bar { background: #8258dc; border-radius: 10px; }
 .record-profile strong, .record-summary strong { display: block; margin-top: 4px; font-size: 1.28rem; overflow-wrap: anywhere; }
 .record-summary { margin-top: 9px; background: #eee1ff; }
 .record-summary strong { font-size: 1.55rem; }
-.record-summary small { color: var(--muted); font-size: .8rem; }
-.storage-note { color: var(--muted); font-size: .91rem; margin: 10px 0 16px; line-height: 1.45; }
+.record-summary small { color: var(--muted); font-size: .95rem; }
+.storage-note { color: var(--muted); font-size: 1rem; margin: 10px 0 16px; line-height: 1.45; }
 #records h3 { font-size: 1.13rem; margin: 17px 0 8px; }
 .record-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
 .record-list li { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; border: 1px solid var(--line); background: var(--white); padding: 10px 12px; border-radius: 12px; }
@@ -245,8 +256,8 @@ progress::-moz-progress-bar { background: #8258dc; border-radius: 10px; }
 .record-list li.medal-2 { border: 2px solid #b8c4d0; background: linear-gradient(#f5f8fb, #fff); box-shadow: 0 3px 0 #9aa8b6; }
 .record-list li.medal-3 { border: 2px solid #d9a57a; background: linear-gradient(#fff4ec, #fff); box-shadow: 0 3px 0 #c0875a; }
 .progress-dots { letter-spacing: .12em; color: var(--purple); }
-.fast-badge { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: #fff3cc; color: #7a4b00; font-style: normal; font-size: .78rem; font-weight: 700; vertical-align: middle; }
-.record-list small { display: block; color: var(--muted); margin-top: 3px; font-size: .82rem; }
+.fast-badge { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: #fff3cc; color: #7a4b00; font-style: normal; font-size: .92rem; font-weight: 700; vertical-align: middle; }
+.record-list small { display: block; color: var(--muted); margin-top: 3px; font-size: .95rem; }
 .record-list .empty { display: block; color: var(--muted); text-align: center; }
 .history-more { justify-self: center; margin-top: 6px; }
 
