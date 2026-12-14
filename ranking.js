@@ -113,7 +113,25 @@ const ranking = (() => {
     return rows[0] ?? { players: 0, games: 0 };
   }
 
-  return { configured, enqueue, flush, top, stats, claim };
+  // 관리자 초기화: 서버가 PIN을 확인한 뒤에만 기록을 지웁니다
+  async function reset(pin) {
+    const ok = await request('rpc/pang_admin_reset', {
+      method: 'POST',
+      body: JSON.stringify({ p_pin: pin }),
+    });
+    if (ok) savePending([]);
+    return ok;
+  }
+
+  // PIN이 맞는지만 확인합니다 (서버에서 확인)
+  async function checkPin(pin) {
+    return request('rpc/pang_admin_check', {
+      method: 'POST',
+      body: JSON.stringify({ p_pin: pin }),
+    });
+  }
+
+  return { configured, enqueue, flush, top, stats, claim, reset, checkPin };
 })();
 
 // 페이지를 열 때 저장하지 못했던 기록을 다시 보냅니다
