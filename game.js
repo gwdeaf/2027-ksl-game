@@ -448,7 +448,7 @@ function showTargetFlash() {
 
 let hintOpen = false;
 
-// 힌트: 숫자 연습 화면과 같은 큰 그림 창을 엽니다 (첫 번째는 무료, 이후 2점 차감, 창이 뜨는 동안 일시정지)
+// 힌트: 0~10 수어 그림을 한 화면에 보여 주고, 목표 숫자를 강조합니다 (첫 번째는 무료, 이후 2점 차감, 창이 뜨는 동안 일시정지)
 function showHint() {
   if (!run || run.phase !== 'playing' || run.paused) return;
   const question = run.questions[run.solved];
@@ -462,13 +462,13 @@ function showHint() {
   run.hintsUsed = (run.hintsUsed || 0) + 1;
   hintOpen = true;
   pause(true);
-  $('sign-title').textContent = '숫자 ' + question.answer;
-  $('large-sign').src = 'signs/' + question.answer + '.png';
-  $('large-sign').alt = '숫자 ' + question.answer + '의 한국수어 이미지';
-  $('sign-dialog').showModal();
+  document.querySelectorAll('#hint-all .learn-card').forEach(card => {
+    card.classList.toggle('hint-target', Number(card.dataset.number) === question.answer);
+  });
+  $('hint-dialog').showModal();
 }
 
-$('sign-dialog').addEventListener('close', () => {
+$('hint-dialog').addEventListener('close', () => {
   if (!hintOpen) return;
   hintOpen = false;
   if (run && run.phase === 'playing' && run.paused) pause(false, true);
@@ -819,6 +819,17 @@ for (const number of NUMBERS) {
     $('sign-dialog').showModal();
   });
   $('learn-grid').append(button);
+}
+
+// 힌트 창에 0~10 수어 그림을 모두 채웁니다
+for (const number of NUMBERS) {
+  const card = document.createElement('div');
+  card.className = 'learn-card';
+  card.dataset.number = number;
+  const image = bank[number].cloneNode();
+  image.alt = '';
+  card.append(image, document.createTextNode(String(number)));
+  $('hint-all').append(card);
 }
 
 document.addEventListener('visibilitychange', () => {
