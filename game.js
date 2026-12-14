@@ -133,6 +133,7 @@ function show(screen, focus = true) {
   currentScreen = screen;
   for (const section of screens) section.hidden = section.id !== screen;
   window.scrollTo(0, 0);
+  $('gear-btn').hidden = screen === 'game';
   if (screen === 'home') renderHome();
   if (screen === 'records') renderRecords();
   if (screen === 'rank') renderRanking();
@@ -801,6 +802,47 @@ $('learn-btn').addEventListener('click', () => show('learn'));
 $('records-btn').addEventListener('click', () => show('records'));
 $('rank-btn').addEventListener('click', () => show('rank'));
 $('rank-pop-close').addEventListener('click', () => { $('rank-pop').hidden = true; });
+
+// 설정(톱니바퀴): PIN을 맞춰야 초기화 버튼이 보입니다
+let adminPin = '';
+$('gear-btn').addEventListener('click', () => {
+  adminPin = '';
+  $('pin-input').value = '';
+  $('pin-error').hidden = true;
+  $('pin-form').hidden = false;
+  $('settings-panel').hidden = true;
+  $('settings-status').textContent = '';
+  $('settings-dialog').showModal();
+  $('pin-input').focus();
+});
+$('pin-form').addEventListener('submit', async event => {
+  event.preventDefault();
+  const pin = $('pin-input').value.trim();
+  try {
+    const ok = await ranking.checkPin(pin);
+    if (!ok) {
+      $('pin-error').textContent = 'PIN이 맞지 않아요.';
+      $('pin-error').hidden = false;
+      return;
+    }
+    adminPin = pin;
+    $('pin-form').hidden = true;
+    $('settings-panel').hidden = false;
+  } catch {
+    $('pin-error').textContent = '확인하지 못했어요. 인터넷을 확인해 주세요.';
+    $('pin-error').hidden = false;
+  }
+});
+$('settings-reset').addEventListener('click', async () => {
+  if (!confirm('모든 순위 기록을 지울까요? 되돌릴 수 없습니다.')) return;
+  try {
+    const ok = await ranking.reset(adminPin);
+    $('settings-status').textContent = ok ? '순위 기록을 모두 지웠어요.' : 'PIN이 맞지 않아요. 다시 입력해 주세요.';
+    if (ok) renderRanking();
+  } catch {
+    $('settings-status').textContent = '초기화하지 못했어요. 인터넷을 확인해 주세요.';
+  }
+});
 $('rank-pop-ranking').addEventListener('click', () => { $('rank-pop').hidden = true; show('rank'); });
 $('rank-pop-records-btn').addEventListener('click', () => { $('rank-pop').hidden = true; show('records'); });
 $('profile-btn').addEventListener('click', () => openProfiles());
