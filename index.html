@@ -18,9 +18,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="game.css?v=22">
+  <link rel="stylesheet" href="game.css?v=23">
   <script src="ranking.js?v=6" defer></script>
-  <script src="game.js?v=27" defer></script>
+  <script src="game.js?v=28" defer></script>
 </head>
 <body>
 <main class="app">
@@ -162,6 +162,11 @@
 <dialog id="sign-dialog">
   <h2 id="sign-title"></h2>
   <img id="large-sign" alt="">
+  <form method="dialog"><button class="primary wide">닫기</button></form>
+</dialog>
+<dialog id="hint-dialog" aria-labelledby="hint-title">
+  <h2 id="hint-title">수어 숫자 0~10</h2>
+  <div class="hint-all" id="hint-all"></div>
   <form method="dialog"><button class="primary wide">닫기</button></form>
 </dialog>
 <dialog id="profile-dialog" aria-labelledby="profile-title">
