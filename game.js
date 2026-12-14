@@ -402,7 +402,10 @@ function updateTarget() {
   const target = $('target');
   $('mission-label').textContent = question.label;
   target.textContent = question.prompt;
-  if (run.phase === 'playing') showTargetFlash();
+  // 숫자가 실제로 바뀔 때만 크게 띄웁니다 (같은 숫자가 이어지면 다시 띄우지 않음)
+  const changed = run.shownPrompt !== question.prompt;
+  run.shownPrompt = question.prompt;
+  if (changed && run.phase === 'playing') showTargetFlash();
 }
 
 // 터뜨릴 숫자가 바뀔 때 가운데에 크게 잠깐 보여 줍니다
