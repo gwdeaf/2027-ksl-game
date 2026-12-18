@@ -20,7 +20,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="game.css?v=27">
   <script src="ranking.js?v=9" defer></script>
-  <script src="game.js?v=33" defer></script>
+  <script src="game.js?v=34" defer></script>
 </head>
 <body>
 <main class="app">
@@ -114,13 +114,13 @@
 
   <section id="records" class="screen" hidden aria-label="내 기록">
     <header class="page-top"><button class="quiet" data-home type="button">홈</button><h2 tabindex="-1">내 기록</h2></header>
+    <div class="record-summary">
+      <div><span>총 점수</span><strong id="total-score">0점</strong><small>단계별 최고 점수의 합계 (순위표 점수)</small></div>
+      <div><span>완료한 단계</span><strong id="record-count">0 / 5</strong></div>
+    </div>
     <div class="record-profile">
       <div><span>현재 플레이어</span><strong id="profile-name"></strong></div>
       <button class="outline" id="profile-btn" type="button">플레이어 변경</button>
-    </div>
-    <div class="record-summary">
-      <div><span>개인 최고 점수</span><strong id="personal-best">0점</strong><small>한 번의 도전에서 획득한 최고 점수</small></div>
-      <div><span>완료한 단계</span><strong id="record-count">0 / 5</strong></div>
     </div>
     <p class="storage-note">플레이어별 기록을 이 기기의 브라우저에 저장해요.</p>
     <h3>단계별 최고 점수</h3>
