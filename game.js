@@ -203,7 +203,7 @@ function renderRecords() {
   const records = readStore();
   const player = getPlayer(records);
   $('profile-name').textContent = hasNickname(records) ? records.selected : '닉네임 미설정';
-  $('personal-best').textContent = Math.max(0, ...player.bests.map(score => score ?? 0)) + '점';
+  $('total-score').textContent = player.bests.reduce((sum, score) => sum + (score ?? 0), 0) + '점';
   $('record-count').textContent = player.cleared.filter(Boolean).length + ' / 5';
   $('stage-bests').replaceChildren(...STAGES.map((_, index) => recordRow(
     stageLabel(index),
